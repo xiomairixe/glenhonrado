@@ -300,8 +300,8 @@ export default function TechStack() {
 
       <div className="wrap">
         <div className="sec-head">
-          <div className="eyebrow">Tech Stack</div>
-          <h2 className="sec-title">Technologies I work with</h2>
+          <div className="eyebrow">Skills & Tools</div>
+          <h2 className="sec-title">What I bring to the table</h2>
         </div>
       </div>
 
