@@ -16,8 +16,6 @@ const SERVICES = [
 const RESOURCES = [
   { label: "Blog", href: "#blog" },
   { label: "FAQs", href: "#faqs" },
-  { label: "Privacy Policy", href: "#privacy-policy" },
-  { label: "Terms of Service", href: "#terms-of-service" },
 ];
 
 const SOCIALS = [
