@@ -71,13 +71,44 @@ export default function Hero() {
         .hero-eyebrow {
           display: inline-flex; align-items: center; gap: 8px;
           font-size: 14px; font-weight: 600; color: var(--ink-soft);
-          margin-bottom: 20px;
+          margin-bottom: 14px;
           opacity: 0;
           animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
           animation-delay: 0.05s;
         }
         @media (max-width: 940px) {
-          .hero-eyebrow { margin-bottom: 16px; font-size: 13.5px; }
+          .hero-eyebrow { margin-bottom: 12px; font-size: 13.5px; }
+        }
+
+        /* --- "Open to work" status badge --- */
+        @keyframes heroDotPulse {
+          0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
+          70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .hero-status-badge {
+          display: inline-flex; align-items: center; gap: 8px;
+          font-size: 12.5px; font-weight: 600; color: var(--ink);
+          background: var(--paper2, rgba(0,0,0,0.03));
+          border: 1px solid var(--line);
+          padding: 6px 14px 6px 10px;
+          border-radius: 999px;
+          margin-bottom: 20px;
+          opacity: 0;
+          animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          animation-delay: 0s;
+        }
+        .hero-status-dot {
+          width: 8px; height: 8px; border-radius: 50%;
+          background: #22c55e;
+          flex-shrink: 0;
+          animation: heroDotPulse 2s ease-out infinite;
+        }
+        @media (max-width: 940px) {
+          .hero-status-badge { margin-bottom: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-status-dot { animation: none; }
         }
 
         /* --- Bold sans-serif heading --- */
@@ -247,13 +278,19 @@ export default function Hero() {
       `}</style>
 
       <div className="hero-col">
+        <div className="hero-status-badge">
+          <span className="hero-status-dot" />
+          Open to full-time roles &amp; freelance work
+        </div>
         <div className="hero-eyebrow">Hi, I'm {YOUR_FIRST} 👋</div>
         <h1 className="hero-title">
           I build digital products that drive <em>real results.</em>
         </h1>
         <p className="hero-desc">
           Web developer focused on creating fast, modern, and high-converting
-          websites and web applications for businesses and startups.
+          websites and web applications — currently open to full-time
+          opportunities as well as freelance projects with businesses and
+          startups.
         </p>
         <div className="hero-actions">
           <a href="#work">
