@@ -14,6 +14,7 @@ export default function Hero() {
           grid-template-columns: 1fr 1fr;
           grid-template-rows: 1fr;
           box-sizing: border-box;
+          overflow-x: hidden; /* safety net: nothing should ever cause side-scroll */
           background: linear-gradient(
             115deg,
             rgba(0, 0, 0, 0.06) 0%,
@@ -22,7 +23,11 @@ export default function Hero() {
           );
         }
         @media (max-width: 940px) {
-          .hero { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+          .hero {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto; /* image row is gone, text is the only row now */
+            min-height: auto; /* let content define height on mobile instead of forcing 100dvh */
+          }
         }
 
         /* --- Entrance keyframes --- */
@@ -50,7 +55,17 @@ export default function Hero() {
           box-sizing: border-box;
         }
         @media (max-width: 940px) {
-          .hero-col { grid-row: 1; padding: 44px 20px 8px; }
+          .hero-col {
+            grid-row: 1;
+            padding: 64px 20px;
+            text-align: center;
+            align-items: center;
+            min-height: 100dvh; /* image is gone, so the text column carries the full hero height */
+            justify-content: center;
+          }
+        }
+        @media (max-width: 480px) {
+          .hero-col { padding: 48px 18px; }
         }
 
         .hero-eyebrow {
@@ -61,13 +76,16 @@ export default function Hero() {
           animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
           animation-delay: 0.05s;
         }
+        @media (max-width: 940px) {
+          .hero-eyebrow { margin-bottom: 16px; font-size: 13.5px; }
+        }
 
         /* --- Bold sans-serif heading --- */
         .hero-title {
           font-family: "Inter", "Manrope", -apple-system, sans-serif;
           font-weight: 800;
-          font-size: clamp(44px, 5vw, 68px);
-          line-height: 1.06;
+          font-size: clamp(38px, 8vw, 68px);
+          line-height: 1.08;
           letter-spacing: -1.8px;
           color: var(--ink);
           margin-bottom: 22px;
@@ -81,6 +99,12 @@ export default function Hero() {
           font-weight: 800;
           color: var(--ink);
         }
+        @media (max-width: 940px) {
+          .hero-title { max-width: 560px; letter-spacing: -1px; margin-bottom: 18px; }
+        }
+        @media (max-width: 480px) {
+          .hero-title { font-size: clamp(32px, 9.5vw, 40px); letter-spacing: -0.6px; }
+        }
 
         .hero-desc {
           font-family: "Inter", -apple-system, sans-serif;
@@ -93,12 +117,26 @@ export default function Hero() {
           animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
           animation-delay: 0.28s;
         }
+        @media (max-width: 940px) {
+          .hero-desc { font-size: 15.5px; margin-bottom: 28px; max-width: 460px; }
+        }
+        @media (max-width: 480px) {
+          .hero-desc { font-size: 15px; margin-bottom: 26px; }
+        }
 
         .hero-actions {
           display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
           opacity: 0;
           animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
           animation-delay: 0.4s;
+        }
+        @media (max-width: 940px) {
+          .hero-actions { justify-content: center; }
+        }
+        @media (max-width: 420px) {
+          /* Stack to full width so both CTAs stay comfortably tappable (44px+) */
+          .hero-actions { flex-direction: column; width: 100%; gap: 12px; }
+          .hero-actions a { width: 100%; }
         }
 
         .btn-solid {
@@ -122,6 +160,14 @@ export default function Hero() {
         }
         .btn-solid:hover::after {
           animation: heroShine 0.9s ease forwards;
+        }
+        @media (max-width: 420px) {
+          .btn-solid {
+            width: 100%;
+            justify-content: center;
+            padding-top: 14px;
+            padding-bottom: 14px;
+          }
         }
 
         .btn-ghost-play {
@@ -148,8 +194,15 @@ export default function Hero() {
           color: #fff;
           transform: scale(1.08);
         }
+        @media (max-width: 420px) {
+          .btn-ghost-play {
+            width: 100%;
+            justify-content: center;
+            padding: 6px 20px 6px 6px;
+          }
+        }
 
-        /* --- Real photo mockup visual: now maxed out, fills the whole right half --- */
+        /* --- Real photo mockup visual: fills the right half on desktop --- */
         .laptop-stage {
           position: relative;
           grid-column: 2;
@@ -165,7 +218,9 @@ export default function Hero() {
           overflow: visible;
         }
         @media (max-width: 940px) {
-          .laptop-stage { grid-row: 2; min-height: 340px; padding: 0 20px 24px; overflow: hidden; }
+          .laptop-stage {
+            display: none; /* image removed entirely on mobile — text column carries the hero */
+          }
         }
 
         .hero-image {

@@ -23,7 +23,6 @@ const RESOURCES = [
 const SOCIALS = [
   { name: "github", href: "https://github.com/xiomairixe", label: "GitHub" },
   { name: "linkedin", href: "https://www.linkedin.com/in/glen-honrado-8694b4322", label: "LinkedIn" },
-  { name: "twitter", href: "#", label: "Twitter" },
   { name: "dribbble", href: "#", label: "Dribbble" },
 ];
 
@@ -40,6 +39,7 @@ export default function Footer() {
         .footer {
           background: var(--dark, #0a0a0a);
           color: var(--dark-text, #f5f5f5);
+          overflow-x: hidden; /* safety net against any narrow-screen overflow */
         }
 
         .footer-cta {
@@ -74,6 +74,7 @@ export default function Footer() {
         .footer-talk-btn {
           display: inline-flex;
           align-items: center;
+          justify-content: center;
           gap: 8px;
           background: var(--dark-text, #f5f5f5);
           color: var(--dark, #0a0a0a) !important;
@@ -93,6 +94,7 @@ export default function Footer() {
           display: flex;
           align-items: center;
           gap: 12px;
+          min-width: 0; /* lets the text column shrink/wrap instead of pushing width */
         }
         .footer-email-icon {
           width: 40px;
@@ -105,11 +107,15 @@ export default function Footer() {
           flex-shrink: 0;
           color: var(--dark-text, #f5f5f5);
         }
+        .footer-email-text {
+          min-width: 0;
+        }
         .footer-email-text strong {
           display: block;
           font-size: 14px;
           font-weight: 600;
           color: var(--dark-text, #f5f5f5);
+          overflow-wrap: anywhere; /* long email never causes horizontal scroll on narrow phones */
         }
         .footer-email-text span {
           font-size: 12.5px;
@@ -182,6 +188,7 @@ export default function Footer() {
           gap: 8px;
           font-size: 13.5px;
           color: var(--dark-muted, rgba(245,245,245,0.6));
+          overflow-wrap: anywhere; /* email/phone text wraps instead of overflowing */
         }
         .footer-contact-item:hover { color: var(--dark-text, #f5f5f5); }
 
@@ -199,12 +206,55 @@ export default function Footer() {
           color: var(--dark-muted, rgba(245,245,245,0.6));
         }
 
+        /* ===== Mobile ===== */
+
         @media (max-width: 900px) {
           .footer-main { grid-template-columns: 1fr 1fr; }
         }
+
+        @media (max-width: 700px) {
+          .footer-cta { padding: 48px 0 36px; }
+          .footer-cta h2 { font-size: 26px; }
+          .footer-cta p { font-size: 14px; }
+        }
+
         @media (max-width: 560px) {
-          .footer-main { grid-template-columns: 1fr; }
-          .footer-cta-inner { flex-direction: column; align-items: flex-start; }
+          .footer-main { grid-template-columns: 1fr; gap: 36px; }
+
+          .footer-cta-inner { flex-direction: column; align-items: stretch; text-align: left; }
+
+          /* Stack CTA actions full-width so the button and email block both stay legible */
+          .footer-cta-actions { flex-direction: column; align-items: stretch; width: 100%; gap: 14px; }
+          .footer-talk-btn { width: 100%; padding: 13px 20px; }
+          .footer-email { width: 100%; }
+
+          /* Comfortable tap targets for socials on touch screens */
+          .footer-social-btn { width: 40px; height: 40px; }
+
+          /* Bottom bar reads better stacked and centered on narrow phones */
+          .footer-bottom { flex-direction: column; text-align: center; gap: 6px; padding: 18px 0; }
+
+          /* Explicit side padding so content never sits flush against the screen edge,
+             regardless of how much (or little) padding the global .wrap class provides */
+          .footer-cta-inner,
+          .footer-main,
+          .footer-bottom {
+            padding-left: 20px;
+            padding-right: 20px;
+            box-sizing: border-box;
+          }
+        }
+
+        @media (max-width: 380px) {
+          .footer-cta h2 { font-size: 22px; }
+          .footer-brand-desc { max-width: 100%; }
+
+          .footer-cta-inner,
+          .footer-main,
+          .footer-bottom {
+            padding-left: 16px;
+            padding-right: 16px;
+          }
         }
       `}</style>
 

@@ -30,7 +30,7 @@ export default function Contact({ formData, setFormData, submitted, sending, sen
             Whether it's a full product, a quick freelance project, or just an idea — I'd love to hear about it.
           </p>
 
-          <div className="contact-info-item"><Icon name="mail" size={18} /> glenhonrado282004@gmail.com</div>
+          <div className="contact-info-item"><Icon name="mail" size={18} /> glenhonrado282004@gmail.com </div>
           <div className="contact-info-item"><Icon name="location" size={18} /> Philippines · Remote-friendly</div>
         </div>
 

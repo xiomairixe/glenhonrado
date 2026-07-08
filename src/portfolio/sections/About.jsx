@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 
 const FEATURES = [
@@ -46,8 +47,27 @@ const FEATURES = [
 ];
 
 export default function About() {
+  const sectionRef = useRef(null);
+
+  // Update CSS custom properties directly via ref (not React state) so the
+  // glow tracks the cursor smoothly at 60fps without re-rendering the section.
+  const handleMouseMove = (e) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.setProperty("--mx", `${x}%`);
+    el.style.setProperty("--my", `${y}%`);
+  };
+
   return (
-    <section className="about-sec" id="about">
+    <section
+      className="about-sec"
+      id="about"
+      ref={sectionRef}
+      onMouseMove={handleMouseMove}
+    >
       <style>{`
         .about-sec {
           position: relative;
@@ -56,6 +76,8 @@ export default function About() {
           padding: 110px clamp(24px, 5vw, 64px);
           box-sizing: border-box;
           overflow: hidden;
+          --mx: 50%;
+          --my: 50%;
         }
 
         .about-sec::before {
@@ -68,6 +90,33 @@ export default function About() {
           background: radial-gradient(circle, rgba(232,121,44,0.10) 0%, transparent 70%);
           pointer-events: none;
           z-index: 0;
+        }
+
+        /* --- Mouse-follow spotlight, same orange accent as the rest of the section --- */
+        .about-mouse-glow {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          background: radial-gradient(
+            560px circle at var(--mx) var(--my),
+            rgba(232, 121, 44, 0.16),
+            rgba(232, 121, 44, 0.05) 32%,
+            transparent 65%
+          );
+          opacity: 0;
+          transition: opacity 0.4s ease;
+        }
+        .about-sec:hover .about-mouse-glow {
+          opacity: 1;
+        }
+
+        @media (hover: none) {
+          /* No real cursor on touch devices — skip the effect entirely */
+          .about-mouse-glow { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .about-mouse-glow { display: none; }
         }
 
         .about-grid {
@@ -203,6 +252,8 @@ export default function About() {
         .feature-desc { font-size: 13px; line-height: 1.65; color: rgba(245, 245, 245, 0.5); max-width: 260px; }
       `}</style>
 
+      <div className="about-mouse-glow" />
+
       <div className="about-grid">
         <div>
           <div className="about-eyebrow">About Me</div>
@@ -210,7 +261,7 @@ export default function About() {
             I turn ideas into powerful digital experiences.
           </h2>
           <p className="about-desc">
-            With a strong focus on clean code, user experience, and
+            With a strong focus on clean and modern, user experience, and
             performance, I help businesses stand out in the digital world.
           </p>
           <Link to="/about">

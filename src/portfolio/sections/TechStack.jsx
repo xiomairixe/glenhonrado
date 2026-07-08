@@ -76,6 +76,7 @@ const EASE = 0.06;         // how quickly current speed approaches target (smoot
 export default function TechStack() {
   const loopItems = [...TECH_ITEMS, ...TECH_ITEMS];
 
+  const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const positionRef = useRef(0);
   const currentSpeedRef = useRef(NORMAL_SPEED);
@@ -123,11 +124,61 @@ export default function TechStack() {
     targetSpeedRef.current = NORMAL_SPEED;
   };
 
+  // Mouse-follow spotlight — same technique as the About section: CSS custom
+  // properties updated directly via ref, so it tracks the cursor at 60fps
+  // without triggering a React re-render (and without fighting the marquee's
+  // own requestAnimationFrame loop).
+  const handleSectionMouseMove = (e) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    el.style.setProperty("--mx", `${x}%`);
+    el.style.setProperty("--my", `${y}%`);
+  };
+
   return (
-    <section className="sec sec-dark" id="skills">
+    <section
+      className="sec sec-dark"
+      id="skills"
+      ref={sectionRef}
+      onMouseMove={handleSectionMouseMove}
+      style={{ position: "relative", overflow: "hidden", "--mx": "50%", "--my": "50%" }}
+    >
       <style>{`
-        .tech-marquee {
+        /* --- Mouse-follow spotlight, same accent color as the rest of the site --- */
+        .tech-mouse-glow {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          background: radial-gradient(
+            560px circle at var(--mx) var(--my),
+            rgba(232, 121, 44, 0.14),
+            rgba(232, 121, 44, 0.04) 32%,
+            transparent 65%
+          );
+          opacity: 0;
+          transition: opacity 0.4s ease;
+        }
+        .sec-dark:hover .tech-mouse-glow {
+          opacity: 1;
+        }
+        @media (hover: none) {
+          .tech-mouse-glow { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tech-mouse-glow { display: none; }
+        }
+
+        .sec-dark .wrap,
+        .sec-dark .tech-marquee {
           position: relative;
+          z-index: 1;
+        }
+
+        .tech-marquee {
           margin-top: 40px;
           padding: 16px 0 20px;
           overflow: hidden;
@@ -244,6 +295,8 @@ export default function TechStack() {
           .tech-label { font-size: 11.5px; }
         }
       `}</style>
+
+      <div className="tech-mouse-glow" />
 
       <div className="wrap">
         <div className="sec-head">
